@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Valle del Río | Constructor de Puentes 3D</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Lienzo 3D WebGL -->
+  <div id="escena-contenedor" aria-label="Escena 3D de Valle del Río"></div>
+
+  <!-- Capa de interfaz 2D (HUD y menús) -->
+  <div id="interfaz-capa"></div>
+
+  <!-- Biblioteca 3D Three.js (con respaldo automático de CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script>
+    if (typeof window.THREE === "undefined") {
+      document.write('<script src="https://unpkg.com/three@0.147.0/build/three.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Módulos del proyecto organizados por responsabilidad -->
+  <script defer src="js/config/constantes.js"></script>
+  <script defer src="js/core/estado.js"></script>
+  <script defer src="js/graficos/texturas.js"></script>
+  <script defer src="js/core/audio.js"></script>
+  <script defer src="js/core/ambiente.js"></script>
+  <script defer src="js/graficos/escenario.js"></script>
+  <script defer src="js/graficos/casas.js"></script>
+  <script defer src="js/graficos/decoracion.js"></script>
+  <script defer src="js/mecanicas/construccion.js"></script>
+  <script defer src="js/entidades/constructor.js"></script>
+  <script defer src="js/entidades/accionConstructor.js"></script>
+  <script defer src="js/entidades/vehiculos.js"></script>
+  <script defer src="js/mecanicas/pruebas.js"></script>
+  <script defer src="js/core/camara.js"></script>
+  <script defer src="js/mecanicas/juego.js"></script>
+  <script defer src="js/ui/interfaz.js"></script>
+  <script defer src="js/core/controles.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

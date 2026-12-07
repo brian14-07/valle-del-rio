@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Código QR (900x900) - Valle del Río</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #102029;
+      color: #f0f5f2;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      padding: 20px;
+    }
+    .panel {
+      width: min(560px, 100%);
+      background: #1a2c36;
+      border: 1px solid rgba(163, 223, 188, 0.25);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 6px 0 8px; font-size: 24px; }
+    p { color: #b0c3c8; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #a3dfbc; margin-bottom: 6px; text-transform: uppercase; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid #35505e;
+      background: #122129;
+      color: #f0f5f2;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      background: #a3dfbc;
+      color: #133129;
+    }
+    button.sec { background: #2b424d; color: #f0f5f2; }
+    .preview {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    canvas { max-width: 280px; width: 100%; height: auto; display: block; }
+    .nota { font-size: 12px; color: #2d424b; text-align: center; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div style="font-size:11px;font-weight:700;color:#a3dfbc;letter-spacing:0.08em;">04_ACCESO_QR · HERRAMIENTA LOCAL</div>
+    <h1>Generar QR para la Versión Web</h1>
+    <p>Pega la URL pública donde subiste la carpeta <strong>ValleDelRio_Web</strong> (por ejemplo GitHub Pages o Netlify) y descarga el archivo PNG de <strong>900 × 900 px</strong> listo para tu entrega.</p>
+
+    <label for="url-input">URL de tu versión web operativa</label>
+    <input id="url-input" type="url" placeholder="https://tu-usuario.github.io/valle-del-rio/" value="">
+
+    <div class="acciones">
+      <button type="button" id="btn-generar">Generar vista previa</button>
+      <button type="button" id="btn-descargar" class="sec">Descargar QR_Descarga_ValleDelRio.png</button>
+      <button type="button" id="btn-txt" class="sec">Descargar Enlace_descarga.txt</button>
+    </div>
+
+    <div class="preview">
+      <canvas id="qr-canvas" width="900" height="900"></canvas>
+      <div class="nota" id="url-texto">Ingresa una URL válida y pulsa "Generar vista previa".</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script>
+    var input = document.getElementById("url-input");
+    var canvas = document.getElementById("qr-canvas");
+    var texto = document.getElementById("url-texto");
+
+    function generar() {
+      var url = input.value.trim();
+      if (!url) {
+        alert("Escribe primero la URL pública de tu juego web (debe comenzar con https://).");
+        return false;
+      }
+      if (typeof QRCode === "undefined") {
+        alert("Necesitas conexión a internet para cargar la librería QRCode.");
+        return false;
+      }
+      QRCode.toCanvas(canvas, url, {
+        width: 900,
+        margin: 4,
+        errorCorrectionLevel: "H",
+        color: { dark: "#102029", light: "#ffffff" }
+      }, function (err) {
+        if (err) {
+          alert("No se pudo generar el QR: " + err.message);
+        } else {
+          texto.textContent = url;
+        }
+      });
+      return true;
+    }
+
+    document.getElementById("btn-generar").addEventListener("click", generar);
+
+    document.getElementById("btn-descargar").addEventListener("click", function () {
+      if (!generar()) return;
+      setTimeout(function () {
+        var a = document.createElement("a");
+        a.download = "QR_Descarga_ValleDelRio.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      }, 120);
+    });
+
+    document.getElementById("btn-txt").addEventListener("click", function () {
+      var url = input.value.trim();
+      if (!url) {
+        alert("Escribe primero la URL pública.");
+        return;
+      }
+      var contenido = "VERSIÓN WEB OPERATIVA - VALLE DEL RÍO (CONSTRUCTOR DE PUENTES 3D)\n" + url + "\n";
+      var blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.download = "Enlace_descarga.txt";
+      a.href = URL.createObjectURL(blob);
+      a.click();
+    });
+  </script>
+</body>
+</html>
